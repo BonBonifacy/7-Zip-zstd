@@ -210,6 +210,7 @@ CXX_WARN_FLAGS =
 #-Wno-reorder
 
 CXXFLAGS = $(MY_ARCH_2) $(LOCAL_FLAGS) $(CXXFLAGS_BASE2) $(CFLAGS_BASE) $(FLAGS_FLTO) $(CXXFLAGS_EXTRA) $(CC_SHARED) $(CXX_WARN_FLAGS) $(CXX_STD_FLAGS) $(CXX_INCLUDE_FLAGS) -o $@
+# Keep Kanzi's standard-dependent types consistent across the bridge and library.
 KANZI_CXXFLAGS = $(CXXFLAGS) -std=c++17
 
 STATIC_TARGET=
@@ -1658,15 +1659,15 @@ $O/ZstdDecoder.o: ../../Compress/ZstdDecoder.cpp
 $O/ZstdRegister.o: ../../Compress/ZstdRegister.cpp
 	$(CXX) $(CXXFLAGS) $<
 $O/KanziCommon.o: ../../Compress/KanziCommon.cpp
-	$(CXX) $(CXXFLAGS) $<
+	$(CXX) $(KANZI_CXXFLAGS) $<
 $O/KanziStreams.o: ../../Compress/KanziStreams.cpp
-	$(CXX) $(CXXFLAGS) $<
+	$(CXX) $(KANZI_CXXFLAGS) $<
 $O/KanziDecoder.o: ../../Compress/KanziDecoder.cpp
-	$(CXX) $(CXXFLAGS) $<
+	$(CXX) $(KANZI_CXXFLAGS) $<
 $O/KanziEncoder.o: ../../Compress/KanziEncoder.cpp
-	$(CXX) $(CXXFLAGS) $<
+	$(CXX) $(KANZI_CXXFLAGS) $<
 $O/KanziRegister.o: ../../Compress/KanziRegister.cpp
-	$(CXX) $(CXXFLAGS) $<
+	$(CXX) $(KANZI_CXXFLAGS) $<
 
 $O/%.o: ../../../../C/kanzi/src/%.cpp
 	$(CXX) $(KANZI_CXXFLAGS) $<
